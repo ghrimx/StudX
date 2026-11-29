@@ -137,7 +137,8 @@ def disciplines_list(request):
 
 @login_required
 def discipline_details(request, id):
-	discipline_record = Disciplines.objects.get(pk=id)
+	classe_obj_list = ClasseOwnership.objects.filter(user_id=request.user.id).values_list('classe') # restrict to classes the user is accountable for
+	discipline_record = get_object_or_404(Disciplines, pk=id, student__classe__in=classe_obj_list)
 	discipline_details = Disciplines_Details.objects.filter(discipline=discipline_record.id)
 	discipline_params = Discipline_type.objects.get(pk=discipline_record.type_id)
 	
